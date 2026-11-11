@@ -1,0 +1,30 @@
+/* LibreWolf Deck — main window = page only. Controls live in the deck window.
+   Undo: remove the profile's chrome/ symlink, restart. */
+
+/* menu bar, tab strip, bookmarks bar, sidebars: gone */
+#toolbar-menubar:not([inactive="false"]),
+#TabsToolbar,
+#PersonalToolbar,
+#sidebar-main,
+#sidebar-box,
+#sidebar-splitter,
+#sidebar-launcher-splitter { visibility: collapse !important; }
+
+/* nav bar collapsed to 0 px but kept in layout: it anchors permission
+   prompts (#identity-box) and extension popups (#unified-extensions-button) */
+#nav-bar {
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0;
+  transition: max-height 120ms ease, opacity 120ms ease;
+}
+/* escape hatch: Ctrl+L / F6 (focus inside the toolbox) reveals it */
+#navigator-toolbox:focus-within #nav-bar {
+  max-height: 48px !important;
+  opacity: 1;
+}
+
+#navigator-toolbox { border-bottom: none !important; }
+#browser, #tabbrowser-tabbox, .browserStack { margin: 0 !important; }
+.browserContainer { border-radius: 0 !important; }
