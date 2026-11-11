@@ -28,3 +28,7 @@
 #navigator-toolbox { border-bottom: none !important; }
 #browser, #tabbrowser-tabbox, .browserStack { margin: 0 !important; }
 .browserContainer { border-radius: 0 !important; }
+
+/* deck "☰" button: extension sets an invisible titlePreface (U+200B) on the
+   window -> real toolbar (menus, extension buttons, settings) stays visible */
+:root[titlepreface="\200B"] #nav-bar { max-height: 48px !important; opacity: 1; }

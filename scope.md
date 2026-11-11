@@ -79,3 +79,25 @@ installed extensions are AMO-signed (`signedState 2`); no
 unsigned extension is still unproven, not a blocker: plan step 1 tests it
 (LibreWolf honours `xpinstall.signatures.required=false`; fallback =
 AMO "unlisted" signing via `web-ext sign` under marx161-cmd).
+
+## 2026-11-11 (late) — phases 1–3 built + verified in a throwaway dev profile
+
+- **Unsigned extension persists** (dev profile, `xpinstall.signatures.required=false`,
+  XPI dropped into `<profile>/extensions/deck@homelab.local.xpi`): active after
+  3 restarts. Open question closed.
+- **Main profile change (user request, mid-session):** LibreWolf wiped cookies +
+  site data on every close (`privacy.sanitize.sanitizeOnShutdown` default true,
+  no exceptions). Main `user.js` now sets it false, keeps cookies/cache, and
+  `browser.startup.page=3` (restore tabs). Not part of the deck, kept here because
+  it was decided in this session.
+- **New decision (not in the initial scope):** the deck's ☰ button toggles the real
+  toolbar in the main window — extension sets an invisible `titlePreface` (U+200B),
+  `userChrome.css` matches `:root[titlepreface="\200B"]`. Covers settings, the
+  hamburger menu, extension buttons and permission UI without a userChrome.js loader.
+- Extension popups: uBlock popup opens as its own small popup window (works);
+  every extension with an options page gets an "options" button (opens as tab, works).
+  Other popups (Sidebery etc.) via ☰ for now.
+- i3: `for_window [title="LibreWolf Deck — LibreWolf$"] … move to workspace 1` added
+  after the librewolf browser rule in `~/.config/i3/config`. Result on ws 1:
+  Easy Effects 1000 px / pavucontrol 256 px / deck 628 px (screenshot-checked).
+- NOT done yet: install into the main profile (Task 6) — needs the user present.

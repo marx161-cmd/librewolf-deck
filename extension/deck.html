@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LibreWolf Deck</title>
+<link rel="stylesheet" href="deck.css"></head>
+<body>
+  <header>
+    <div id="urlwrap">
+      <input id="url" spellcheck="false" autocomplete="off" placeholder="Search or address">
+      <ul id="suggest" hidden></ul>
+    </div>
+    <nav id="navrow">
+      <button data-act="back" title="Back (Alt+←)">‹</button>
+      <button data-act="forward" title="Forward (Alt+→)">›</button>
+      <button data-act="reload" id="reload" title="Reload (F5)">⟳</button>
+      <span class="sep"></span>
+      <button data-act="zoomOut" title="Zoom out">−</button>
+      <button data-act="zoomReset" id="zoom" title="Reset zoom">100%</button>
+      <button data-act="zoomIn" title="Zoom in">+</button>
+      <span class="sep"></span>
+      <button data-act="shot" title="Screenshot of the page">◫</button>
+      <button data-act="chrome" id="chromebtn" title="Show the real toolbar in the main window (menus, extension buttons, settings)">☰</button>
+      <span class="grow"></span>
+      <button data-panel="tabs" class="on" title="Tabs">Tabs</button>
+      <button data-panel="downloads" title="Downloads">↓</button>
+      <button data-panel="bookmarks" title="Bookmarks">★</button>
+      <button data-panel="extensions" title="Extensions">⧉</button>
+    </nav>
+  </header>
+  <main>
+    <section id="p-tabs" class="panel">
+      <div class="bar"><input id="filter" placeholder="Filter tabs" spellcheck="false">
+        <button data-act="newTab" title="New tab (Ctrl+T)">+ tab</button>
+        <button data-act="newWindow" title="New window">+ win</button></div>
+      <ol id="tabs"></ol>
+    </section>
+    <section id="p-downloads" class="panel" hidden><ol id="downloads"></ol></section>
+    <section id="p-bookmarks" class="panel" hidden>
+      <div class="bar"><input id="bmq" placeholder="Search bookmarks" spellcheck="false"></div>
+      <ol id="bookmarks"></ol>
+    </section>
+    <section id="p-extensions" class="panel" hidden><ol id="extensions"></ol></section>
+  </main>
+  <footer id="status"></footer>
+  <script type="module" src="deck.js"></script>
+</body></html>
