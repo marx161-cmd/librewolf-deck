@@ -2,8 +2,8 @@
 # DESC: Throwaway LibreWolf dev profile for librewolf-deck (main profile never touched)
 # ARGS: start | stop | build
 set -euo pipefail
-ROOT=/home/comrade/builds/amd/librewolf-deck
-PROF=/home/comrade/.cache/librewolf-deck-dev
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PROF="${XDG_CACHE_HOME:-$HOME/.cache}/librewolf-deck-dev"
 XPI="$PROF/extensions/deck@homelab.local.xpi"
 export DISPLAY=${DISPLAY:-:0}
 
