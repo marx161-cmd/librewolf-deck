@@ -6,7 +6,7 @@ history, bookmarks and downloads, and drives the last-focused browser window. Ma
 (the deck window is titled `LibreWolf Deck` so a window rule can park it). Ctrl+L in the main window brings
 the real nav bar back.
 
-- Pure logic in `extension/lib/` is tested with `node --test tests/`.
+- Pure logic in `extension/lib/` is tested with `npm test` (`node --test tests/*.test.mjs`).
 - `tools/dev-profile.sh start|stop|build` runs it in a throwaway profile.
 - `scope.md` / `PLAN.md` — decisions and the build plan.
 
